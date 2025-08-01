@@ -1,0 +1,17 @@
+{% load static %}
+<head>
+    <link rel="stylesheet" type="text/css" href="{% static 'accounts/styles.css' %}">
+</head>
+<h2>Login<h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Login</button>
+</form>
+<div style="margin-top:20px;"> Or</div>
+<div>
+    <p>Don't have an account?</p>
+</div>
+<form action="{% url 'accounts:register' %}" method="get">
+    <button type="submit">Register</button>
+</form>

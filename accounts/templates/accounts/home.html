@@ -1,0 +1,411 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kakatiya Seva Samithi Boys Hostel</title>
+  <link rel="stylesheet" type="text/css" href="{% static 'accounts/styles.css' %}">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      background: #f5f5f5;
+    }
+
+    /* Navigation */
+    nav {
+      background-color: #1a3c67;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav h1 {
+      color: #fff;
+      font-size: 1.5rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ffcc00;
+    }
+
+    .hero {
+      background: url('{% static "accounts/bg.png" %}') no-repeat center center/cover;
+      height: 100vh;
+      position: relative;
+      color: white;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+      ackground-position-x: 0px;
+      background-position-y: -450px;
+    }
+
+    .hero-overlay {
+      background-color: rgba(0, 0, 0, 0.55);
+      //position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-text {
+      position: absolute;
+      bottom: 40px;
+      left: 40px;
+      z-index: 1;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 25px 30px;
+      border-radius: 12px;
+      max-width: 500px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+    }
+
+
+    .section {
+      padding: 60px 30px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.2rem;
+      color: #1a3c67;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 280px;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      cursor: pointer;
+      background-color: powderblue;  
+    }
+
+    .feature-card h3 {
+      color: #007bff;
+      margin-bottom: 10px;
+    }
+
+    .announcements {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .announcements ul {
+      list-style: none;
+      padding-left: 20px;
+    }
+
+    .announcements li {
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    /* Contact Section */
+    .contact {
+      background: #e3ecf7;
+      padding: 40px 30px;
+      border-radius: 12px;
+    }
+
+    .contact p {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #1a3c67;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        align-items: center;
+        justify-content: center;
+        overflow: auto; /* allows scroll on smaller screens */
+      }
+
+      .modal.show {
+        display: flex;
+      }
+
+      .carousel-container {
+        background: #000;
+        padding: 20px;
+        border-radius: 10px;
+        max-width: 90vw;
+        max-height: 90vh;
+        box-sizing: border-box;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #carouselImage {
+        width: 100%;
+        max-height: 70vh;
+        object-fit: contain;
+        border-radius: 8px;
+      }
+
+      .controls {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+      }
+
+      .controls button {
+        background-color: #1a3c67;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        font-size: 1.2rem;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .close {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 2rem;
+        color: white;
+        cursor: pointer;
+      }
+
+      {% comment %} body, html {
+        overflow-x: hidden;
+      } {% endcomment %}
+
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 10px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .features {
+        flex-direction: column;
+        align-items: center;
+      }
+
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <h1>Hostel KSS</h1>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Facilities</a></li>
+      <li><a href="#announcements">Announcements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+      <h1>Welcome to Kakatiya Seva Samithi Boys Hostel</h1>
+      <p>Safe, secure, and student-friendly accommodation for your stay.</p>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="section">
+    <h2>Why Choose Us?</h2>
+    <div class="features">
+      <div class="feature-card" data-key="clean">
+        <h3>Clean Facilities</h3>
+        <p>Well-maintained rooms, clean bathrooms, and regular housekeeping.</p>
+      </div>
+      <div class="feature-card" data-key="wifi">
+        <h3>Wi-Fi Enabled</h3>
+        <p>24/7 internet access for uninterrupted learning and entertainment.</p>
+      </div>
+      <div class="feature-card" data-key="security">
+        <h3>Security</h3>
+        <p>Round-the-clock security to ensure safety and peace of mind.</p>
+      </div>
+      <div class="feature-card" data-key="mess">
+        <h3>Mess & Dining</h3>
+        <p>Nutritious and hygienic food served thrice a day.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Announcements Section -->
+  <section id="announcements" class="section">
+    <h2>Latest Announcements</h2>
+    <div class="announcements">
+      <ul>
+        <li>🏠 Room allotments for 2025 batch start from June 5th.</li>
+        <li>📢 Mess services will be temporarily halted on June 10th for maintenance.</li>
+        <li>💻 Wi-Fi upgrade scheduled on June 15th (minimal downtime).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section contact">
+    <h2>Contact Us</h2>
+    <p><strong>Address:</strong> Kakatiya Seva Samithi, XYZ Road, Hanamkonda, Telangana - 506001</p>
+    <p><strong>Phone:</strong> +91 98765 43210</p>
+    <p><strong>Email:</strong> info@ksshostel.org</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Kakatiya Seva Samithi Boys Hostel. All rights reserved.
+  </footer>
+
+  <div id="carouselModal" class="modal">
+  <span class="close">&times;</span>
+  <div class="carousel-container">
+    <img id="carouselImage" src="" alt="Carousel Image" />
+    <div class="controls">
+      <button id="prevBtn">&#10094;</button>
+      <button id="nextBtn">&#10095;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const facilities = {
+    clean: [
+      "{% static "accounts/Room.jpg" %}",
+      "{% static "accounts/Bathroom.jpg" %}",
+      "{% static "accounts/HouseKeeping.jpg" %}"
+    ],
+    wifi: [
+      "{% static "accounts/Wifi1.jpg" %}",
+      "{% static "accounts/Wifi2.jpg" %}"
+    ],
+    security: [
+      "{% static "accounts/watchman.jpg" %}",
+      "{% static "accounts/cctv.jpg" %}"
+    ],
+    mess: [
+      "{% static "accounts/Food3.jpg" %}",
+      "{% static "accounts/Food2.jpg" %}",
+      "{% static "accounts/Food1.jpg" %}"
+    ]
+  };
+
+  const modal = document.getElementById("carouselModal");
+  const modalImg = document.getElementById("carouselImage");
+  const closeModal = document.querySelector(".close");
+  const nextBtn = document.getElementById("nextBtn");
+  const prevBtn = document.getElementById("prevBtn");
+
+  let currentImages = [];
+  let currentIndex = 0;
+
+  document.querySelectorAll(".feature-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const key = card.getAttribute("data-key");
+      currentImages = facilities[key];
+      currentIndex = 0;
+      modal.style.display = "flex";
+      modalImg.src = currentImages[currentIndex];
+    });
+  });
+
+  nextBtn.onclick = () => {
+    currentIndex = (currentIndex + 1) % currentImages.length;
+    modalImg.src = currentImages[currentIndex];
+  };
+
+  prevBtn.onclick = () => {
+    currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+    modalImg.src = currentImages[currentIndex];
+  };
+
+  closeModal.onclick = () => {
+    modal.style.display = "none";
+  };
+
+  window.onclick = (e) => {
+    if (e.target == modal) modal.style.display = "none";
+    console.log(e.target);
+    console.log("card clicked")
+  };
+</script>
+
+
+</body>
+
+
+</html>
